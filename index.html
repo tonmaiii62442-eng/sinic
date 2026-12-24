@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>บ้านหาร iCloud (8 บ้าน) · ขุนทอง</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.18), transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(16, 185, 129, 0.15), transparent 42%),
+        linear-gradient(180deg, #eef4ff 0%, #f8fafc 55%, #eefaf6 100%);
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 12px 30px -12px rgba(30, 58, 138, 0.14);
+    }
+    .hero-grad {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #0ea5e9 100%);
+      box-shadow: 0 16px 34px -12px rgba(29, 78, 216, 0.42);
+    }
+    .stat-tile {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .stat-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -8px rgba(15, 23, 42, 0.14);
+    }
+    .house-tab {
+      transition: all 0.18s ease;
+    }
+    .house-tab.active {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 10px 22px -8px rgba(29, 78, 216, 0.55);
+    }
+    .drawer-panel {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .landing-hero {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(125, 211, 252, 0.28), transparent 44%),
+        radial-gradient(circle at 90% 18%, rgba(52, 211, 153, 0.22), transparent 42%),
+        linear-gradient(145deg, #0b132b 0%, #1d4ed8 56%, #0284c7 100%);
+      box-shadow: 0 24px 52px -20px rgba(15, 23, 42, 0.48);
+    }
+    .month-tile {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .month-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -10px rgba(15, 23, 42, 0.18);
+    }
+    .landing-cta {
+      box-shadow: 0 14px 28px -10px rgba(16, 185, 129, 0.55);
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+  <!-- Landing / Home Screen -->
+  <section id="landingScreen" class="min-h-screen flex items-start sm:items-center justify-center px-3.5 sm:px-4 py-5 sm:py-8">
+    <div class="max-w-3xl w-full space-y-4">
+      <div class="landing-hero text-white rounded-3xl p-5 sm:p-8 space-y-5 border border-white/15">
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-2.5 min-w-0">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/15 text-xs font-bold tracking-wide">
+              <span>🏠</span><span>ขุนทอง</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">ระบบจัดการบ้านหาร</h1>
+            <div class="inline-flex flex-wrap items-center gap-1.5 px-3.5 py-1.5 rounded-2xl bg-slate-950/25 border border-white/20 text-xs sm:text-sm font-bold text-blue-50">
+              <span>📅</span>
+              <span>สถานะเดือนปัจจุบัน:</span>
+              <span id="landingMonthBadge" class="text-emerald-200 font-extrabold"></span>
+            </div>
+          </div>
+          <div class="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-inner">
+            🗓️
+          </div>
+        </div>
+        <button id="enterWorkspaceBtn" type="button" class="landing-cta w-full py-3.5 sm:py-4 px-5 rounded-2xl bg-emerald-400 hover:bg-emerald-300 active:scale-[0.99] text-slate-950 text-base sm:text-lg font-extrabold transition cursor-pointer flex items-center justify-center gap-2.5">
+          <span>🗂️</span><span>จัดการข้อมูลเดือนปัจจุบัน</span>
+        </button>
+      </div>
+
+      <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-4 border border-white/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-1 border-b border-slate-100">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="h-11 w-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+              📚
+            </div>
+            <div class="min-w-0">
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">ข้อมูลรวมทุกบ้านแต่ละเดือน (รายปี)</h2>
+              <p class="text-xs text-slate-500 mt-0.5">แตะไอคอนเดือนเพื่อเปิดสรุปยอดเก็บ ต้นทุน และกำไร</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <select id="landingYearSelect" class="w-full sm:w-auto rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-400"></select>
+          </div>
+        </div>
+        <div id="landingYearlyStrip" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-800 text-white px-4 py-3 text-xs sm:text-sm shadow-xs"></div>
+        <div id="landingMonthIconsGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
+        <div id="landingMonthSlidePanel" class="hidden rounded-2xl border border-blue-200/90 bg-gradient-to-b from-blue-50/50 via-white to-slate-50/70 p-4 space-y-3.5 shadow-sm transition-all duration-300">
+          <div class="flex items-center justify-between gap-2 border-b border-slate-200/70 pb-2.5">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="landingPanelIcon" class="text-lg">🗓️</span>
+              <h3 id="landingPanelTitle" class="text-sm sm:text-base font-extrabold text-slate-900 truncate"></h3>
+            </div>
+            <button id="closeLandingMonthPanelBtn" type="button" class="px-3 py-1 rounded-xl bg-slate-200/80 hover:bg-slate-300 text-slate-700 text-xs font-bold transition cursor-pointer shrink-0">✕ ซ่อน</button>
+          </div>
+          <div id="landingMonthlySummary" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+          <div id="landingMonthlyBreakdown" class="space-y-2 hidden"></div>
+          <button id="openSelectedMonthWorkspaceBtn" type="button" class="w-full py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
+            <span>🗂️</span><span>จัดการข้อมูลเดือนนี้</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main id="workspaceScreen" class="max-w-4xl mx-auto px-4 py-5 space-y-4 hidden">
+    <header class="hero-grad text-white rounded-3xl p-6 relative overflow-hidden">
+      <div class="relative flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <button id="backToLandingBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold transition cursor-pointer">
+              <span>←</span><span>หน้าแรก</span>
+            </button>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">
+              <span>☁️</span><span>เก็บข้อมูลอัตโนมัติ</span>
+            </div>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">บ้านหาร iCloud (8 บ้าน) · ขุนทอง</h1>
+          <p class="text-sm text-blue-100 mt-1">แยกกำไรรายบ้าน · จดจำเทมเพลตขึ้นเดือนใหม่ · สำรอง JSON</p>
+          <div id="activeMonthBanner" class="hidden mt-2.5 flex flex-wrap items-center gap-2"></div>
+        </div>
+        <button id="openOverviewBtn" type="button" class="px-4 py-3 rounded-2xl bg-slate-900/90 hover:bg-slate-900 text-white text-sm font-bold shadow-lg transition flex items-center gap-2">
+          <span>📊</span><span>ดูภาพรวมทั้ง 8 บ้าน</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-base font-extrabold text-slate-900">🏠 เลือกบ้าน</h2>
+        <button id="openManageHousesBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200/80 text-xs font-bold transition cursor-pointer">
+          <span>✏️</span><span>แก้ไข</span>
+        </button>
+      </div>
+      <div id="houseTabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+    </section>
+
+    <section class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="relative text-center space-y-1.5 pt-1">
+        <button id="openDrawerBtn" type="button" class="absolute top-0 right-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200/80 text-xs font-bold shadow-xs transition">
+          <span>⚙️</span><span>ตั้งค่าบ้าน</span>
+        </button>
+        <p class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600">
+          <span>🏡</span><span>ภาพรวมบ้าน</span>
+        </p>
+        <div class="flex items-center justify-center gap-2 px-24 sm:px-28">
+          <h2 id="houseTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight truncate">บ้าน 1</h2>
+          <span id="houseClosedBadge" class="hidden shrink-0 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold">🔒 ปิดรอบแล้ว</span>
+        </div>
+        <p id="monthInfoText" class="text-xs sm:text-sm text-slate-500 font-medium"></p>
+      </div>
+
+      <div id="closedScoreboardBanner" class="hidden rounded-2xl p-4 bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 space-y-3"></div>
+      <div id="pkgDueBanner" class="rounded-2xl p-4 border text-sm font-semibold flex flex-wrap items-center justify-between gap-3"></div>
+      <div id="collectCountdownBox" class="rounded-2xl p-4 bg-gradient-to-r from-sky-50 to-indigo-50 border border-sky-200/80 space-y-2.5"></div>
+      <div id="quickMembersBox" class="flex flex-wrap gap-2"></div>
+      <div id="manualCloseActionWrap" class="hidden pt-1 flex justify-end">
+        <button id="manualCloseMonthBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer">
+          <span>🔒</span><span>ปิดบ้านเดือนนี้</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="glass-card rounded-3xl p-5 space-y-3">
+      <h2 class="text-base font-extrabold text-slate-900">สรุปยอด &amp; กำไรบ้านนี้</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <div class="stat-tile rounded-2xl bg-gradient-to-br from-blue-50 to-sky-50/80 p-3.5 border border-blue-200/70 flex items-center gap-3">
+          <div class="h-10 w-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-lg shrink-0 shadow-xs">🧾</div>
+          <div class="min-w-0">
+            <div class="text-[11px] text-slate-500 font-semibold truncate">ยอดเก็บทั้งหมด</div>
+            <div id="stTotal" class="text-base sm:text-lg font-extrabold text-blue-950 leading-tight mt-0.5 tabular-nums">0฿</div>
+          </div>
+        </div>
+        <div class="stat-tile rounded-2xl bg-gradient-to-br from-cyan-50 to-teal-50/80 p-3.5 border border-cyan-200/70 flex items-center gap-3">
+          <div class="h-10 w-10 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-lg shrink-0 shadow-xs">💰</div>
+          <div class="min-w-0">
+            <div class="text-[11px] text-slate-500 font-semibold truncate">เก็บได้แล้ว</div>
+            <div id="stPaid" class="text-base sm:text-lg font-extrabold text-teal-950 leading-tight mt-0.5 tabular-nums">0฿</div>
+          </div>
+        </div>
+        <div class="stat-tile rounded-2xl bg-gradient-to-br from-rose-50 to-pink-50/80 p-3.5 border border-rose-200/70 flex items-center gap-3">
+          <div class="h-10 w-10 rounded-2xl bg-rose-500 text-white flex items-center justify-center text-lg shrink-0 shadow-xs">⏱️</div>
+          <div class="min-w-0">
+            <div class="text-[11px] text-slate-500 font-semibold truncate">ค้างจ่าย</div>
+            <div id="stDue" class="text-base sm:text-lg font-extrabold text-rose-950 leading-tight mt-0.5 tabular-nums">0฿</div>
+          </div>
+        </div>
+        <div class="stat-tile rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-50/80 p-3.5 border border-indigo-200/70 flex items-center gap-3">
+          <div class="h-10 w-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-lg shrink-0 shadow-xs">👥</div>
+          <div class="min-w-0">
+            <div class="text-[11px] text-slate-500 font-semibold truncate">จ่ายแล้ว / ขาด</div>
+            <div id="stCount" class="text-sm sm:text-base font-extrabold text-indigo-950 leading-tight mt-0.5 whitespace-nowrap tabular-nums">0/0 · ขาด 0</div>
+          </div>
+        </div>
+        <div class="stat-tile rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50/80 p-3.5 border border-amber-200/70 flex items-center gap-3">
+          <div class="h-10 w-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0 shadow-xs">🏷️</div>
+          <div class="min-w-0">
+            <div class="text-[11px] text-slate-500 font-semibold truncate">ต้นทุนบ้าน</div>
+            <div id="stCost" class="text-base sm:text-lg font-extrabold text-amber-950 leading-tight mt-0.5 tabular-nums">0฿</div>
+          </div>
+        </div>
+        <div class="stat-tile rounded-2xl bg-gradient-to-br from-emerald-50 to-green-50/80 p-3.5 border border-emerald-200/70 flex items-center gap-3">
+          <div class="h-10 w-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-lg shrink-0 shadow-xs">📈</div>
+          <div class="min-w-0">
+            <div class="text-[11px] text-slate-500 font-semibold truncate">กำไรบ้าน</div>
+            <div id="stProfitEst" class="text-base sm:text-lg font-extrabold text-emerald-950 leading-tight mt-0.5 tabular-nums">0฿</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Right-side Settings Drawer -->
+  <div id="drawerBackdrop" class="fixed inset-0 bg-slate-950/45 backdrop-blur-xs hidden z-40"></div>
+  <aside id="settingsDrawer" class="drawer-panel fixed top-0 right-0 h-full w-full max-w-xl bg-white shadow-2xl z-50 translate-x-full overflow-y-auto p-5 space-y-5">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3 sticky top-0 bg-white/95 backdrop-blur z-10">
+      <h2 id="drawerTitle" class="text-lg font-extrabold text-slate-900">⚙️ ตั้งค่าบ้าน</h2>
+      <button id="closeDrawerBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">✕ ปิด</button>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="flex flex-wrap items-center gap-2">
+      <button id="saveCycleBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition cursor-pointer">💾 บันทึกประวัติรอบ</button>
+      <button id="drawerCloseMonthBtn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition cursor-pointer">🔒 ปิดบ้านเดือนนี้</button>
+      <button id="newCycleBtn" type="button" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold transition cursor-pointer">＋ เริ่มรอบใหม่</button>
+    </div>
+
+    <!-- Section 1 Settings -->
+    <section class="rounded-2xl border border-slate-200/90 p-4 sm:p-5 space-y-3.5 bg-slate-50/70">
+      <h3 class="text-sm font-extrabold text-slate-900">1. ตั้งค่าข้อมูลบ้าน &amp; ค่าสมัครแพ็กเกจ</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <label class="block text-xs font-semibold text-slate-600">
+          ชื่อบ้าน
+          <input id="houseLabel" type="text" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-400" placeholder="เช่น IC 3">
+        </label>
+        <label class="block text-xs font-semibold text-slate-600">
+          วันที่เก็บเงินลูกบ้าน (1–31)
+          <input id="collectDay" type="number" min="1" max="31" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-400" placeholder="ไม่บังคับ">
+        </label>
+        <label class="block text-xs font-semibold text-slate-600">
+          วันที่ต้องจ่ายค่าสมัครแพ็กเกจ
+          <input id="pkgDueDate" type="date" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-400">
+        </label>
+        <label class="flex items-center gap-2.5 pt-2 sm:pt-6 text-xs font-bold text-slate-700 cursor-pointer">
+          <input id="pkgPaid" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-emerald-600">
+          <span>จ่ายค่าสมัครแพ็กเกจแล้ว</span>
+        </label>
+        <label class="block text-xs font-semibold text-slate-600">
+          ต้นทุนบ้านนี้ (บาท)
+          <input id="houseCost" type="number" min="0" step="1" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-400" placeholder="0">
+        </label>
+        <label class="block text-xs font-semibold text-slate-600">
+          วิธีคิดกำไร
+          <select id="profitMode" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-400">
+            <option value="auto">อัตโนมัติ (ยอดรวม - ต้นทุน)</option>
+            <option value="fixed">กำหนดกำไรคงที่</option>
+          </select>
+        </label>
+        <label id="fixedProfitWrap" class="block text-xs font-semibold text-slate-600 hidden">
+          กำไรคงที่ (บาท)
+          <input id="fixedProfit" type="number" step="1" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-400" placeholder="0">
+        </label>
+        <label class="block text-xs font-semibold text-slate-600">
+          วิธีหาร / ประเภทบ้าน
+          <select id="splitMode" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-400">
+            <option value="equal">หารเท่า (คำนวณยอดต่อคนจากต้นทุน+กำไร)</option>
+            <option value="custom">กำหนดยอดเอง</option>
+            <option value="IC 6">IC 6</option>
+          </select>
+        </label>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <button id="calcEqualSplitBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">🧮 คำนวณหารเท่าให้สมาชิก</button>
+        <span id="splitCalcHint" class="text-[11px] text-slate-500"></span>
+      </div>
+      <label class="block text-xs font-semibold text-slate-600">
+        หมายเหตุ
+        <textarea id="houseNote" rows="2" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-400" placeholder="โน้ตเพิ่มเติมของบ้านนี้"></textarea>
+      </label>
+    </section>
+
+    <!-- Section 2 Members -->
+    <section class="rounded-2xl border border-slate-200/90 p-4 sm:p-5 space-y-3.5 bg-white">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-sm font-extrabold text-slate-900">2. รายชื่อสมาชิก &amp; ยอดเก็บ</h3>
+        <div class="flex gap-1.5">
+          <button id="markAllPaidBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold">จ่ายครบ</button>
+          <button id="clearAllPaidBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">ล้างจ่าย</button>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3 space-y-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="memberName" type="text" class="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-400" placeholder="เว้นว่างได้ → สมาชิกคนที่ถัดไป">
+          <input id="memberAmount" type="number" min="0" step="1" class="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-400" placeholder="ยอด (บาท)">
+        </div>
+        <button id="addMemberBtn" type="button" class="w-full rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-2.5 transition">+ เพิ่มสมาชิก</button>
+      </div>
+      <div id="memberList" class="space-y-2"></div>
+    </section>
+
+    <!-- Section 3 Backup & History -->
+    <section class="rounded-2xl border border-slate-200/90 p-4 sm:p-5 space-y-3 bg-slate-50/50">
+      <h3 class="text-sm font-extrabold text-slate-900">3. สำรองข้อมูล &amp; ประวัติปิดรอบ</h3>
+      <div class="flex flex-wrap gap-2">
+        <button id="exportJsonBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">⬇️ สำรอง JSON</button>
+        <label class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-xs font-bold cursor-pointer">
+          ⬆️ นำเข้า JSON
+          <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden">
+        </label>
+      </div>
+      <div id="historyList" class="space-y-2 pt-1"></div>
+    </section>
+
+    <!-- Sticky Green Save Button at Bottom -->
+    <div class="sticky bottom-0 pt-3 pb-1 bg-gradient-to-t from-white via-white to-white/0">
+      <button id="saveDrawerBtn" type="button" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2 cursor-pointer">
+        <span>💾</span><span>บันทึกข้อมูล</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Overview Modal -->
+  <div id="overviewModal" class="fixed inset-0 bg-slate-950/55 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h2 class="text-lg font-extrabold text-slate-900">📊 ภาพรวมทั้ง 8 บ้าน</h2>
+        <button id="closeOverviewBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">✕ ปิด</button>
+      </div>
+      <div id="overviewTotals" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center"></div>
+      <div id="overviewGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Manage Houses Modal -->
+  <div id="manageHousesModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[86vh] flex flex-col overflow-hidden shadow-2xl border border-slate-100">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">🏠 จัดการรายการบ้าน</h3>
+          <p class="text-xs text-slate-500">เพิ่มบ้านใหม่หรือลบบ้านเพื่อป้องกันการกดลบพลาด</p>
+        </div>
+        <button id="addHouseBtn" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold transition cursor-pointer">
+          <span>＋</span><span>เพิ่มบ้าน</span>
+        </button>
+      </div>
+      <div id="manageHousesList" class="p-4 space-y-2 overflow-y-auto flex-1"></div>
+      <div class="px-5 py-3.5 border-t border-slate-100 bg-slate-50/80 flex justify-end">
+        <button id="doneManageHousesBtn" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold transition cursor-pointer">เสร็จสิ้น</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Close House Month Confirmation Popup -->
+  <div id="closeMonthModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-emerald-100">
+      <div class="flex items-center gap-3">
+        <div class="h-12 w-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-sm">🏆</div>
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">ยืนยันปิดรอบ</p>
+          <h3 id="closeMonthTitle" class="text-lg font-extrabold text-slate-900">ปิดบ้านสำหรับเดือนนี้</h3>
+        </div>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        ยืนยันเพื่อบันทึกประวัติและล็อกการแก้ไขของบ้านนี้ในเดือนที่เลือก (ดูสกอร์บอร์ดภาพรวมได้อย่างเดียว)
+      </p>
+      <div id="closeMonthSummary" class="grid grid-cols-2 gap-2.5 text-center"></div>
+      <div class="flex items-center gap-2.5 pt-1">
+        <button id="cancelCloseMonthBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">ไว้ก่อน</button>
+        <button id="confirmCloseMonthBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-lg shadow-emerald-600/25 transition">🔒 ปิดบ้านสำหรับเดือนนี้</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity z-60"></div>
+
+  <!-- Save Status Popup Modal -->
+  <div id="saveStatusModal" class="fixed inset-0 bg-slate-950/55 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 border border-slate-100 text-center">
+      <div id="saveStatusIcon" class="mx-auto h-14 w-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl font-extrabold">✓</div>
+      <div class="space-y-1">
+        <h3 id="saveStatusTitle" class="text-lg font-extrabold text-slate-900">บันทึกข้อมูลเรียบร้อย</h3>
+        <p id="saveStatusMessage" class="text-sm text-slate-600 leading-relaxed"></p>
+      </div>
+      <button id="closeSaveStatusBtn" type="button" class="hidden w-full py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-extrabold transition cursor-pointer">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'icloud_8_houses_khunthong_v1';
+      const $ = (id) => document.getElementById(id);
+      let toastTimer = null;
+      let savePopupTimer = null;
+      let pendingCloseHouseIdx = null;
+      let selectedLandingYear = null;
+      let selectedLandingMonthKey = null;
+      let landingMonthPanelOpen = false;
+      let activeMonthKey = null;
+      let hasUnsavedRetroEdits = false;
+      let drawerSnapshot = null;
+      const dismissedClosePrompts = new Set();
+
+      const MONTH_META = [
+        { num: '01', en: 'January', short: 'Jan', th: 'ม.ค.', icon: '❄️' },
+        { num: '02', en: 'February', short: 'Feb', th: 'ก.พ.', icon: '💝' },
+        { num: '03', en: 'March', short: 'Mar', th: 'มี.ค.', icon: '🌱' },
+        { num: '04', en: 'April', short: 'Apr', th: 'เม.ย.', icon: '💦' },
+        { num: '05', en: 'May', short: 'May', th: 'พ.ค.', icon: '🌦️' },
+        { num: '06', en: 'June', short: 'Jun', th: 'มิ.ย.', icon: '☀️' },
+        { num: '07', en: 'July', short: 'Jul', th: 'ก.ค.', icon: '⛱️' },
+        { num: '08', en: 'August', short: 'Aug', th: 'ส.ค.', icon: '🌿' },
+        { num: '09', en: 'September', short: 'Sep', th: 'ก.ย.', icon: '🍂' },
+        { num: '10', en: 'October', short: 'Oct', th: 'ต.ค.', icon: '🎃' },
+        { num: '11', en: 'November', short: 'Nov', th: 'พ.ย.', icon: '🎐' },
+        { num: '12', en: 'December', short: 'Dec', th: 'ธ.ค.', icon: '🎄' }
+      ];
+
+      function showToast(msg) {
+        const el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('opacity-0');
+        el.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('opacity-100');
+          el.classList.add('opacity-0');
+        }, 2200);
+      }
+
+      function showSaveStatusPopup({ ok, title, message }) {
+        const modal = $('saveStatusModal');
+        const iconEl = $('saveStatusIcon');
+        const titleEl = $('saveStatusTitle');
+        const msgEl = $('saveStatusMessage');
+        const closeBtn = $('closeSaveStatusBtn');
+        if (!modal || !iconEl || !titleEl || !msgEl || !closeBtn) return;
+
+        clearTimeout(savePopupTimer);
+        if (ok) {
+          iconEl.className = 'mx-auto h-14 w-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl font-extrabold';
+          iconEl.textContent = '✓';
+          closeBtn.classList.add('hidden');
+        } else {
+          iconEl.className = 'mx-auto h-14 w-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-3xl font-extrabold';
+          iconEl.textContent = '!';
+          closeBtn.classList.remove('hidden');
+        }
+        titleEl.textContent = title || (ok ? 'บันทึกข้อมูลเรียบร้อย' : 'บันทึกข้อมูลไม่สำเร็จ');
+        msgEl.textContent = message || '';
+        modal.classList.remove('hidden');
+
+        if (ok) {
+          savePopupTimer = setTimeout(() => {
+            modal.classList.add('hidden');
+          }, 1500);
+        }
+      }
+
+      function hideSaveStatusPopup() {
+        clearTimeout(savePopupTimer);
+        $('saveStatusModal')?.classList.add('hidden');
+      }
+
+      function createEmptyHouse(index = 0) {
+        return {
+          houseLabel: `บ้าน ${index + 1}`,
+          collectDay: null,
+          pkgDueDate: '',
+          pkgPaid: false,
+          houseCost: 0,
+          profitMode: 'auto',
+          fixedProfit: 0,
+          splitMode: 'equal',
+          houseNote: '',
+          closedMonthKey: '',
+          closedAt: '',
+          members: [],
+          history: [],
+          monthArchives: {},
+          template: null
+        };
+      }
+
+      function normalizeHouse(raw, index) {
+        const base = createEmptyHouse(index);
+        if (!raw || typeof raw !== 'object') return base;
+        const normalizedMembers = Array.isArray(raw.members)
+          ? raw.members.map((m, i) => ({
+              id: m && m.id ? String(m.id) : `m_${index}_${i}_${Date.now()}`,
+              name: String((m && m.name) || `สมาชิก ${i + 1}`),
+              amount: Number(m && m.amount) || 0,
+              paid: Boolean(m && m.paid)
+            }))
+          : base.members;
+        return {
+          ...base,
+          houseLabel: String(raw.houseLabel ?? base.houseLabel),
+          collectDay: raw.collectDay === null || raw.collectDay === undefined || raw.collectDay === '' ? null : Math.min(31, Math.max(1, Number(raw.collectDay))),
+          pkgDueDate: String(raw.pkgDueDate ?? ''),
+          pkgPaid: Boolean(raw.pkgPaid),
+          houseCost: Number(raw.houseCost) || 0,
+          profitMode: raw.profitMode === 'fixed' ? 'fixed' : 'auto',
+          fixedProfit: Number(raw.fixedProfit) || 0,
+          splitMode: ['equal', 'custom', 'IC 6'].includes(String(raw.splitMode)) ? String(raw.splitMode) : 'equal',
+          houseNote: String(raw.houseNote ?? ''),
+          closedMonthKey: String(raw.closedMonthKey ?? ''),
+          closedAt: String(raw.closedAt ?? ''),
+          members: normalizedMembers,
+          history: Array.isArray(raw.history) ? raw.history.slice(0, 20) : [],
+          monthArchives: raw.monthArchives && typeof raw.monthArchives === 'object' ? raw.monthArchives : {},
+          template: raw.template && typeof raw.template === 'object' ? raw.template : null
+        };
+      }
+
+      function getCurrentMonthKey() {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      function getActiveMonthKey() {
+        return activeMonthKey || getCurrentMonthKey();
+      }
+
+      function getPreviousMonthKey(monthKey) {
+        if (!monthKey || !/^\d{4}-\d{2}$/.test(monthKey)) return '';
+        const [y, m] = monthKey.split('-').map(Number);
+        const prevDate = new Date(y, (m || 1) - 2, 1);
+        return `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      function shiftDateByOneMonth(dateStr) {
+        if (!dateStr) return '';
+        const parts = dateStr.split('-').map(Number);
+        if (parts.length !== 3 || parts.some(Number.isNaN)) return dateStr;
+        const [y, m, d] = parts;
+        const nextMonthIndex = m;
+        const maxDayNext = new Date(y, nextMonthIndex + 1, 0).getDate();
+        const nextDate = new Date(y, nextMonthIndex, Math.min(d, maxDayNext));
+        return `${nextDate.getFullYear()}-${String(nextDate.getMonth() + 1).padStart(2, '0')}-${String(nextDate.getDate()).padStart(2, '0')}`;
+      }
+      function findPreviousMonthSettingsSource(h, targetMonthKey, visited = new Set(), maxSteps = 120) {
+        if (maxSteps <= 0) return null;
+        const prevKey = getPreviousMonthKey(targetMonthKey);
+        if (!prevKey || visited.has(prevKey)) return null;
+        visited.add(prevKey);
+
+        if (h.monthArchives && h.monthArchives[prevKey]) {
+          return h.monthArchives[prevKey];
+        }
+        const histMatch = (h.history || []).find((item) => item && item.monthKey === prevKey);
+        if (histMatch) {
+          return {
+            houseLabel: h.houseLabel,
+            collectDay: h.collectDay,
+            pkgDueDate: h.pkgDueDate,
+            houseCost: Number(histMatch.cost) || h.houseCost,
+            profitMode: h.profitMode,
+            fixedProfit: h.fixedProfit,
+            splitMode: h.splitMode,
+            houseNote: h.houseNote,
+            members: h.members || []
+          };
+        }
+        return findPreviousMonthSettingsSource(h, prevKey, visited, maxSteps - 1);
+      }
+
+      function snapshotHouseForMonth(h) {
+        return {
+          houseLabel: h.houseLabel,
+          collectDay: h.collectDay,
+          pkgDueDate: h.pkgDueDate,
+          pkgPaid: Boolean(h.pkgPaid),
+          houseCost: Number(h.houseCost) || 0,
+          profitMode: h.profitMode === 'fixed' ? 'fixed' : 'auto',
+          fixedProfit: Number(h.fixedProfit) || 0,
+          splitMode: h.splitMode || 'equal',
+          houseNote: h.houseNote || '',
+          closedMonthKey: h.closedMonthKey || '',
+          closedAt: h.closedAt || '',
+          members: (h.members || []).map((m) => ({
+            id: m.id,
+            name: m.name,
+            amount: Number(m.amount) || 0,
+            paid: Boolean(m.paid)
+          }))
+        };
+      }
+
+      function syncCurrentHouseToArchive(monthKey = getActiveMonthKey()) {
+        const currentKey = getCurrentMonthKey();
+        appState.houses.forEach((h) => {
+          if (!h.monthArchives || typeof h.monthArchives !== 'object') h.monthArchives = {};
+          if (monthKey === currentKey || h.monthArchives[monthKey]) {
+            h.monthArchives[monthKey] = snapshotHouseForMonth(h);
+          }
+        });
+      }
+
+      function switchActiveMonthContext(targetMonthKey) {
+        const prevKey = getActiveMonthKey();
+        const currentKey = getCurrentMonthKey();
+        if (prevKey && prevKey !== targetMonthKey) {
+          syncCurrentHouseToArchive(prevKey);
+        }
+
+        activeMonthKey = targetMonthKey || currentKey;
+
+        appState.houses.forEach((h, idx) => {
+          if (!h.monthArchives || typeof h.monthArchives !== 'object') h.monthArchives = {};
+          if (h.monthArchives[activeMonthKey]) {
+            const snap = h.monthArchives[activeMonthKey];
+            h.houseLabel = snap.houseLabel ?? h.houseLabel;
+            h.collectDay = snap.collectDay ?? null;
+            h.pkgDueDate = snap.pkgDueDate ?? '';
+            h.pkgPaid = Boolean(snap.pkgPaid);
+            h.houseCost = Number(snap.houseCost) || 0;
+            h.profitMode = snap.profitMode === 'fixed' ? 'fixed' : 'auto';
+            h.fixedProfit = Number(snap.fixedProfit) || 0;
+            h.splitMode = snap.splitMode || 'equal';
+            h.houseNote = snap.houseNote || '';
+            h.closedMonthKey = snap.closedMonthKey || '';
+            h.closedAt = snap.closedAt || '';
+            h.members = (snap.members || []).map((m, i) => ({
+              id: m.id || `m_${idx}_${i}`,
+              name: m.name || `สมาชิก ${i + 1}`,
+              amount: Number(m.amount) || 0,
+              paid: Boolean(m.paid)
+            }));
+          } else if (activeMonthKey === currentKey) {
+            h.monthArchives[currentKey] = snapshotHouseForMonth(h);
+          } else {
+            const prevSource = findPreviousMonthSettingsSource(h, activeMonthKey);
+            const histMatch = (h.history || []).find((item) => item && item.monthKey === activeMonthKey);
+            const baseSource = prevSource || h;
+
+            h.houseLabel = baseSource.houseLabel ?? h.houseLabel;
+            h.collectDay = baseSource.collectDay ?? null;
+            h.pkgDueDate = baseSource.pkgDueDate ? shiftDateByOneMonth(baseSource.pkgDueDate) : '';
+            h.pkgPaid = false;
+            h.houseCost = Number(baseSource.houseCost) || 0;
+            h.profitMode = baseSource.profitMode === 'fixed' ? 'fixed' : 'auto';
+            h.fixedProfit = Number(baseSource.fixedProfit) || 0;
+            h.splitMode = baseSource.splitMode || 'equal';
+            h.houseNote = baseSource.houseNote || '';
+            h.closedMonthKey = '';
+            h.closedAt = '';
+            h.members = (baseSource.members || []).map((m, i) => ({
+              id: m.id || `m_${idx}_${i}`,
+              name: m.name || `สมาชิก ${i + 1}`,
+              amount: Number(m.amount) || 0,
+              paid: false
+            }));
+            if (histMatch && !prevSource) {
+              h.houseCost = Number(histMatch.cost) || h.houseCost;
+            }
+            h.monthArchives[activeMonthKey] = snapshotHouseForMonth(h);
+          }
+        });
+      }
+
+      function formatMonthLabel(monthKey) {
+        if (!monthKey || !/^\d{4}-\d{2}$/.test(monthKey)) return 'เดือนปัจจุบัน';
+        const [y, m] = monthKey.split('-').map(Number);
+        const dt = new Date(y, (m || 1) - 1, 1);
+        return dt.toLocaleDateString('th-TH', { month: 'long', year: 'numeric' });
+      }
+
+      function getRecordedMonthKeys() {
+        const currentKey = getCurrentMonthKey();
+        const keys = new Set([currentKey]);
+        appState.houses.forEach((h) => {
+          if (h.closedMonthKey && /^\d{4}-\d{2}$/.test(h.closedMonthKey)) {
+            keys.add(h.closedMonthKey);
+          }
+          if (h.monthArchives && typeof h.monthArchives === 'object') {
+            Object.keys(h.monthArchives).forEach((k) => {
+              if (/^\d{4}-\d{2}$/.test(k)) keys.add(k);
+            });
+          }
+          (h.history || []).forEach((item) => {
+            if (item && item.monthKey && /^\d{4}-\d{2}$/.test(item.monthKey)) {
+              keys.add(item.monthKey);
+            }
+          });
+        });
+        return Array.from(keys).sort().reverse();
+      }
+
+      function getAvailableYears(monthKeys) {
+        const years = new Set();
+        for (let y = 2070; y >= 2026; y -= 1) {
+          years.add(String(y));
+        }
+        monthKeys.forEach((k) => {
+          if (/^\d{4}-\d{2}$/.test(k)) years.add(k.slice(0, 4));
+        });
+        return Array.from(years).sort().reverse();
+      }
+
+      function formatYearLabel(yearStr) {
+        const y = Number(yearStr);
+        if (!y) return 'ปีนี้';
+        return `ปี ${y} (พ.ศ. ${y + 543})`;
+      }
+
+      function calcHouseStats(h) {
+        const members = h.members || [];
+        const total = members.reduce((sum, m) => sum + (Number(m.amount) || 0), 0);
+        const paid = members.filter((m) => m.paid).reduce((sum, m) => sum + (Number(m.amount) || 0), 0);
+        const due = Math.max(0, total - paid);
+        const paidCount = members.filter((m) => m.paid).length;
+        const cost = Number(h.houseCost) || 0;
+        const profitEst = h.profitMode === 'fixed' ? (Number(h.fixedProfit) || 0) : (total - cost);
+        return { total, paid, due, paidCount, count: members.length, cost, profitEst };
+      }
+
+      function computeMonthAggregate(monthKey) {
+        const activeKey = getActiveMonthKey();
+        const isLoadedContext = monthKey === activeKey;
+        const totalHouses = appState.houses.length;
+        let totalAmount = 0;
+        let totalPaid = 0;
+        let totalCost = 0;
+        let totalProfit = 0;
+        let closedCount = 0;
+        let hasAnyData = false;
+
+        appState.houses.forEach((h) => {
+          const archiveMatch = h.monthArchives && h.monthArchives[monthKey];
+          const histMatch = (h.history || []).find((item) => item && item.monthKey === monthKey);
+
+          if (isLoadedContext) {
+            const s = calcHouseStats(h);
+            const closed = h.closedMonthKey === monthKey;
+            if (closed) closedCount += 1;
+            totalAmount += s.total;
+            totalPaid += s.paid;
+            totalCost += s.cost;
+            totalProfit += s.profitEst;
+            if (s.total > 0 || s.cost > 0 || closed || histMatch) hasAnyData = true;
+            return;
+          }
+
+          if (archiveMatch) {
+            const members = Array.isArray(archiveMatch.members) ? archiveMatch.members : [];
+            const total = members.reduce((sum, m) => sum + (Number(m.amount) || 0), 0);
+            const paid = members.filter((m) => m.paid).reduce((sum, m) => sum + (Number(m.amount) || 0), 0);
+            const cost = Number(archiveMatch.houseCost) || 0;
+            const profit = archiveMatch.profitMode === 'fixed' ? (Number(archiveMatch.fixedProfit) || 0) : (total - cost);
+            const closed = archiveMatch.closedMonthKey === monthKey;
+            if (closed) closedCount += 1;
+            totalAmount += total;
+            totalPaid += paid;
+            totalCost += cost;
+            totalProfit += profit;
+            if (total > 0 || cost > 0 || closed || histMatch) hasAnyData = true;
+            return;
+          }
+
+          if (histMatch) {
+            const paid = Number(histMatch.paid ?? histMatch.total ?? 0) || 0;
+            const total = Number(histMatch.total ?? paid) || 0;
+            const cost = Number(histMatch.cost ?? 0) || 0;
+            const profit = Number(histMatch.profitEst ?? 0) || 0;
+            closedCount += 1;
+            totalAmount += total;
+            totalPaid += paid;
+            totalCost += cost;
+            totalProfit += profit;
+            hasAnyData = true;
+          }
+        });
+
+        return { totalHouses, totalAmount, totalPaid, totalCost, totalProfit, closedCount, hasAnyData };
+      }
+
+      function isHouseClosedThisMonth(h) {
+        return Boolean(h && h.closedMonthKey && h.closedMonthKey === getActiveMonthKey());
+      }
+
+      function isHouseAllGreen(h) {
+        const s = calcHouseStats(h);
+        return Boolean(h.pkgPaid && s.count > 0 && s.paidCount === s.count);
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            return { activeHouse: 0, houses: Array.from({ length: 8 }, (_, i) => createEmptyHouse(i)) };
+          }
+          const parsed = JSON.parse(raw);
+          const list = Array.isArray(parsed.houses) && parsed.houses.length ? parsed.houses : Array.from({ length: 8 }, (_, i) => createEmptyHouse(i));
+          const houses = list.map((rawHouse, i) => normalizeHouse(rawHouse, i));
+          const activeHouse = Math.min(Math.max(0, houses.length - 1), Math.max(0, Number(parsed.activeHouse) || 0));
+          return { activeHouse, houses };
+        } catch (err) {
+          console.error('Load state error:', err);
+          return { activeHouse: 0, houses: Array.from({ length: 8 }, (_, i) => createEmptyHouse(i)) };
+        }
+      }
+
+      let appState = loadState();
+
+      function saveState() {
+        try {
+          syncCurrentHouseToArchive(getActiveMonthKey());
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          return { ok: true, message: `บันทึกข้อมูล ${formatMonthLabel(getActiveMonthKey())} ลงเครื่องเรียบร้อยแล้ว` };
+        } catch (err) {
+          console.error('Save state error:', err);
+          const reason = err && err.name === 'QuotaExceededError'
+            ? 'พื้นที่เก็บข้อมูลในเบราว์เซอร์เต็ม แนะนำให้สำรอง JSON แล้วลบข้อมูลเก่า'
+            : (err && err.message ? err.message : 'ไม่สามารถเขียนข้อมูลลงพื้นที่จัดเก็บได้');
+          showToast('บันทึกข้อมูลไม่สำเร็จ (พื้นที่เต็ม)');
+          return { ok: false, message: reason };
+        }
+      }
+
+      function isRetroactiveMonth() {
+        return getActiveMonthKey() !== getCurrentMonthKey();
+      }
+
+      function markRetroDirtyIfNeeded() {
+        if (isRetroactiveMonth()) {
+          hasUnsavedRetroEdits = true;
+        }
+      }
+
+      function commitRetroSave() {
+        const targetKey = getActiveMonthKey();
+        const res = saveState();
+        if (res.ok) {
+          hasUnsavedRetroEdits = false;
+          switchActiveMonthContext(getCurrentMonthKey());
+          closeDrawer();
+          setScreen('landing');
+          renderAll();
+          showSaveStatusPopup({
+            ok: true,
+            title: 'บันทึกสำเร็จ',
+            message: `บันทึกข้อมูลย้อนหลังของ ${formatMonthLabel(targetKey)} เรียบร้อยแล้ว`
+          });
+        } else {
+          showSaveStatusPopup({
+            ok: false,
+            title: 'บันทึกไม่สำเร็จ',
+            message: `เกิดข้อผิดพลาดในการบันทึก ${formatMonthLabel(targetKey)}: ${res.message}`
+          });
+        }
+      }
+
+      function currentHouse() {
+        return appState.houses[appState.activeHouse] || appState.houses[0];
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderPkgDueBanner(h) {
+        const el = $('pkgDueBanner');
+        if (!el) return;
+        const locked = isHouseClosedThisMonth(h);
+        const btnClass = h.pkgPaid
+          ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 shadow-xs'
+          : 'bg-white hover:bg-rose-50 text-rose-700 border-rose-200 shadow-xs';
+        const btnLabel = h.pkgPaid ? '↩ ยกเลิกจ่าย' : '✓ จ่ายแล้ว';
+        const toggleBtn = locked
+          ? `<span class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-extrabold">🔒 ล็อกรอบแล้ว</span>`
+          : `<button id="quickTogglePkgPaidBtn" type="button" class="shrink-0 px-3.5 py-2 rounded-xl border text-xs font-extrabold transition cursor-pointer ${btnClass}">${btnLabel}</button>`;
+
+        if (!h.pkgDueDate) {
+          el.className = 'rounded-2xl p-4 border bg-slate-50/90 border-slate-200 text-slate-700 flex items-center justify-between gap-3';
+          el.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="h-10 w-10 rounded-2xl bg-slate-200/80 text-slate-600 flex items-center justify-center text-lg shrink-0">📦</div>
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold text-slate-800">ยังไม่ได้ตั้งวันแพ็กเกจ</div>
+                <div class="text-xs text-slate-500">ตั้งค่าได้ในลิ้นชักด้านขวา</div>
+              </div>
+            </div>
+            ${toggleBtn}
+          `;
+          return;
+        }
+
+        const today = new Date();
+        const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        const [y, m, d] = h.pkgDueDate.split('-').map(Number);
+        const dueDate = new Date(y, (m || 1) - 1, d || 1);
+        const diffDays = Math.round((dueDate - todayMidnight) / 86400000);
+
+        let badgeIcon = '💳';
+        let title = '';
+        let subtitle = `กำหนด ${h.pkgDueDate}`;
+        let boxClass = '';
+        let iconClass = '';
+
+        if (h.pkgPaid) {
+          badgeIcon = '✓';
+          title = 'จ่ายแพ็กเกจแล้ว';
+          subtitle = `รอบกำหนด ${h.pkgDueDate}`;
+          boxClass = 'bg-emerald-50/90 border-emerald-200 text-emerald-950';
+          iconClass = 'bg-emerald-500 text-white';
+        } else if (diffDays <= 0) {
+          badgeIcon = '!';
+          title = diffDays === 0 ? 'ครบกำหนดวันนี้' : `เลยกำหนด ${Math.abs(diffDays)} วัน`;
+          subtitle = `แพ็กเกจ · ${h.pkgDueDate}`;
+          boxClass = 'bg-rose-50/90 border-rose-200 text-rose-950';
+          iconClass = 'bg-rose-500 text-white';
+        } else {
+          badgeIcon = '⏳';
+          title = `อีก ${diffDays} วันถึงกำหนด`;
+          subtitle = `แพ็กเกจ · ${h.pkgDueDate}`;
+          boxClass = 'bg-amber-50/90 border-amber-200 text-amber-950';
+          iconClass = 'bg-amber-500 text-white';
+        }
+
+        el.className = `rounded-2xl p-4 border flex items-center justify-between gap-3 ${boxClass}`;
+        el.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="h-10 w-10 rounded-2xl flex items-center justify-center text-base font-extrabold shrink-0 shadow-xs ${iconClass}">${badgeIcon}</div>
+            <div class="min-w-0">
+              <div class="text-sm sm:text-base font-extrabold leading-tight truncate">${title}</div>
+              <div class="text-xs opacity-75 font-semibold mt-0.5 truncate">${subtitle}</div>
+            </div>
+          </div>
+          ${toggleBtn}
+        `;
+      }
+
+      function renderCollectCountdown(h) {
+        const box = $('collectCountdownBox');
+        const monthInfo = $('monthInfoText');
+        if (!box) return;
+        const activeKey = getActiveMonthKey();
+        const currentKey = getCurrentMonthKey();
+        const [activeYear, activeMonthNum] = activeKey.split('-').map(Number);
+        const year = activeYear || new Date().getFullYear();
+        const monthIdx = (activeMonthNum || 1) - 1;
+        const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+        const monthName = new Date(year, monthIdx, 1).toLocaleDateString('th-TH', { month: 'long', year: 'numeric' });
+        const hasCollectDay = h.collectDay !== null && h.collectDay !== undefined && h.collectDay !== '' && !Number.isNaN(Number(h.collectDay));
+        const targetDay = hasCollectDay ? Math.min(daysInMonth, Math.max(1, Number(h.collectDay))) : null;
+        const todayDay = new Date().getDate();
+        const diff = targetDay === null ? 0 : (activeKey === currentKey ? (targetDay - todayDay) : (activeKey < currentKey ? -1 : 1));
+
+        if (monthInfo) {
+          monthInfo.textContent = targetDay !== null
+            ? `${monthName} · ${daysInMonth} วัน · รอบวันที่ ${targetDay}`
+            : `${monthName} · ${daysInMonth} วัน · ยังไม่ตั้งรอบวันที่`;
+        }
+
+        const stats = calcHouseStats(h);
+        const pct = stats.count > 0 ? Math.round((stats.paidCount / stats.count) * 100) : 0;
+        const isAllCollected = stats.count > 0 && stats.paidCount === stats.count;
+
+        let title = `เลยรอบเก็บ ${Math.abs(diff)} วัน`;
+        let badgeTone = isAllCollected ? 'bg-emerald-600 text-white' : 'bg-indigo-500 text-white';
+        let boxClass = isAllCollected
+          ? 'bg-gradient-to-r from-emerald-50 to-teal-50 border-emerald-200'
+          : 'bg-gradient-to-r from-sky-50 to-indigo-50 border-sky-200/80';
+        let titleClass = isAllCollected ? 'text-emerald-950' : 'text-slate-900';
+        let subClass = isAllCollected ? 'text-emerald-700/80' : 'text-slate-500';
+        let pillClass = isAllCollected ? 'text-emerald-700 border-emerald-200' : 'text-indigo-700 border-indigo-100';
+        let badgeContent = targetDay !== null
+          ? `<span class="text-[9px] font-bold uppercase opacity-90">วันที่</span><span class="text-sm font-extrabold">${targetDay}</span>`
+          : `<span class="text-sm font-extrabold">🗓️</span>`;
+
+        if (targetDay === null) {
+          title = 'ยังไม่ได้ตั้งรอบวันที่เก็บ';
+          badgeTone = 'bg-slate-400 text-white';
+          boxClass = 'bg-slate-50/90 border-slate-200';
+          titleClass = 'text-slate-800';
+          subClass = 'text-slate-500';
+          pillClass = 'text-slate-700 border-slate-200';
+        } else if (diff > 0) {
+          title = `อีก ${diff} วันถึงรอบเก็บ`;
+        } else if (diff === 0) {
+          title = 'ถึงรอบเก็บเงินวันนี้';
+        }
+
+        box.className = `rounded-2xl p-4 border space-y-2.5 ${boxClass}`;
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="h-10 w-10 rounded-2xl ${badgeTone} flex flex-col items-center justify-center shrink-0 leading-none shadow-xs">
+                ${badgeContent}
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm sm:text-base font-extrabold ${titleClass} leading-tight truncate">${title}</div>
+                <div class="text-xs ${subClass} font-semibold mt-0.5">เก็บเงินลูกบ้าน</div>
+              </div>
+            </div>
+            <div class="shrink-0 text-xs font-extrabold bg-white px-3 py-1.5 rounded-xl border shadow-2xs ${pillClass}">
+              ${stats.paidCount}/${stats.count} · ${pct}%
+            </div>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-white/90 overflow-hidden border border-black/5">
+            <div class="h-full rounded-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-all duration-300" style="width:${pct}%"></div>
+          </div>
+        `;
+      }
+
+      function renderQuickMembers(h) {
+        const box = $('quickMembersBox');
+        if (!box) return;
+        const locked = isHouseClosedThisMonth(h);
+        if (!h.members.length) {
+          box.innerHTML = `<p class="text-xs text-slate-400">ยังไม่มีรายชื่อลูกบ้าน — กด "ตั้งค่าบ้าน" เพื่อเพิ่ม</p>`;
+          return;
+        }
+        const now = new Date();
+        const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        const hasCollectDay = h.collectDay !== null && h.collectDay !== undefined && h.collectDay !== '' && !Number.isNaN(Number(h.collectDay));
+        const targetDay = hasCollectDay ? Math.min(daysInMonth, Math.max(1, Number(h.collectDay))) : null;
+        const isPastOrDueCollectDay = targetDay !== null && now.getDate() >= targetDay;
+
+        box.innerHTML = h.members.map((m) => {
+          const isOverdueUnpaid = !m.paid && isPastOrDueCollectDay;
+          const chipClass = m.paid
+            ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+            : (isOverdueUnpaid
+                ? 'bg-rose-50 text-rose-700 border-rose-300 ring-1 ring-rose-200 hover:bg-rose-100'
+                : 'bg-white text-slate-700 border-slate-200 hover:border-blue-300');
+          const icon = m.paid ? '✅' : (isOverdueUnpaid ? '🚨' : '⏳');
+          const statusLabel = m.paid ? 'จ่ายแล้ว' : (isOverdueUnpaid ? 'ค้างจ่าย' : 'รอจ่าย');
+          const disabledAttr = locked ? 'disabled' : '';
+          const cursorClass = locked ? 'cursor-default opacity-95' : 'cursor-pointer active:scale-[0.98]';
+          return `
+            <button type="button" ${disabledAttr} data-toggle-member="${escapeHtml(m.id)}" style="touch-action:manipulation;" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold border transition flex items-center gap-1.5 select-none ${cursorClass} ${chipClass}">
+              <span class="pointer-events-none">${icon}</span>
+              <span class="pointer-events-none">${escapeHtml(m.name)}</span>
+              <span class="pointer-events-none opacity-70">·</span>
+              <span class="pointer-events-none">${Number(m.amount || 0).toLocaleString()}฿</span>
+              <span class="pointer-events-none ml-0.5 text-[11px] px-1.5 py-0.5 rounded-full ${
+                m.paid ? 'bg-emerald-200/70 text-emerald-900' : (isOverdueUnpaid ? 'bg-rose-200/80 text-rose-900' : 'bg-slate-100 text-slate-600')
+              }">${statusLabel}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderHouseTabs() {
+        const tabs = $('houseTabs');
+        if (!tabs) return;
+        tabs.innerHTML = appState.houses.map((h, i) => {
+          const s = calcHouseStats(h);
+          const active = i === appState.activeHouse;
+          const closed = isHouseClosedThisMonth(h);
+          const label = h.houseLabel || `บ้าน ${i + 1}`;
+          const closedBadge = closed
+            ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full font-extrabold shrink-0 ${active ? 'bg-white/20 text-white' : 'bg-emerald-100 text-emerald-800'}">🔒 ปิดแล้ว</span>`
+            : '';
+          const activeMeta = active
+            ? `<div class="text-[11px] mt-1 text-blue-100 font-semibold">${s.paidCount}/${s.count} คน</div>`
+            : '';
+          return `
+            <button type="button" data-house-idx="${i}" class="house-tab text-left rounded-2xl p-3 border ${
+              active ? 'active' : 'bg-white/90 text-slate-800 border-slate-200 hover:border-blue-300'
+            }">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-extrabold text-sm truncate">${escapeHtml(label)}</span>
+                ${closedBadge}
+              </div>
+              ${activeMeta}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderClosedScoreboard(h) {
+        const banner = $('closedScoreboardBanner');
+        const badge = $('houseClosedBadge');
+        const openDrawerBtn = $('openDrawerBtn');
+        if (!banner) return;
+        const closed = isHouseClosedThisMonth(h);
+        if (badge) badge.classList.toggle('hidden', !closed);
+        if (openDrawerBtn) {
+          openDrawerBtn.innerHTML = closed ? '<span>🔒</span><span>ดูสกอร์บอร์ด</span>' : '<span>⚙️</span><span>ตั้งค่าบ้าน</span>';
+        }
+        if (!closed) {
+          banner.classList.add('hidden');
+          banner.innerHTML = '';
+          return;
+        }
+        const s = calcHouseStats(h);
+        banner.classList.remove('hidden');
+        banner.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🏆</span>
+              <div>
+                <div class="text-sm font-extrabold text-emerald-950">สกอร์บอร์ดปิดบ้านประจำเดือนนี้</div>
+                <div class="text-xs text-emerald-700 font-semibold">ล็อกการแก้ไขแล้ว · บันทึกเมื่อ ${escapeHtml(h.closedAt || '-')}</div>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">ปิดรอบแล้ว</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl bg-white/90 p-2.5 border border-emerald-200/80">
+              <div class="text-[11px] text-slate-500">ยอดเก็บได้</div>
+              <div class="text-sm font-extrabold text-emerald-900">${s.paid.toLocaleString()}฿</div>
+            </div>
+            <div class="rounded-xl bg-white/90 p-2.5 border border-emerald-200/80">
+              <div class="text-[11px] text-slate-500">ต้นทุน</div>
+              <div class="text-sm font-extrabold text-slate-800">${s.cost.toLocaleString()}฿</div>
+            </div>
+            <div class="rounded-xl bg-white/90 p-2.5 border border-emerald-200/80">
+              <div class="text-[11px] text-slate-500">กำไรปิดรอบ</div>
+              <div class="text-sm font-extrabold text-indigo-700">${s.profitEst.toLocaleString()}฿</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function openCloseMonthModal(houseIdx = appState.activeHouse) {
+        const h = appState.houses[houseIdx];
+        if (!h || isHouseClosedThisMonth(h)) return;
+        pendingCloseHouseIdx = houseIdx;
+        const s = calcHouseStats(h);
+        const label = (h.houseLabel || '').trim() || `บ้าน ${houseIdx + 1}`;
+        if ($('closeMonthTitle')) $('closeMonthTitle').textContent = `ปิด ${label} สำหรับ ${formatMonthLabel(getActiveMonthKey())}`;
+        if ($('closeMonthSummary')) {
+          $('closeMonthSummary').innerHTML = `
+            <div class="rounded-2xl bg-emerald-50 p-3 border border-emerald-100">
+              <div class="text-[11px] text-slate-500">เก็บได้แล้ว</div>
+              <div class="text-base font-extrabold text-emerald-900">${s.paid.toLocaleString()}฿</div>
+            </div>
+            <div class="rounded-2xl bg-indigo-50 p-3 border border-indigo-100">
+              <div class="text-[11px] text-slate-500">กำไรรอบนี้</div>
+              <div class="text-base font-extrabold text-indigo-900">${s.profitEst.toLocaleString()}฿</div>
+            </div>
+          `;
+        }
+        $('closeMonthModal').classList.remove('hidden');
+      }
+
+      function closeCloseMonthModal(markDismissed = false) {
+        if (markDismissed && pendingCloseHouseIdx !== null) {
+          dismissedClosePrompts.add(`${getActiveMonthKey()}_${pendingCloseHouseIdx}`);
+        }
+        pendingCloseHouseIdx = null;
+        $('closeMonthModal').classList.add('hidden');
+      }
+
+      function applyDrawerLockState(h) {
+        const locked = isHouseClosedThisMonth(h);
+        const ids = ['houseLabel', 'collectDay', 'pkgDueDate', 'pkgPaid', 'houseCost', 'profitMode', 'fixedProfit', 'splitMode', 'houseNote', 'memberName', 'memberAmount', 'addMemberBtn', 'calcEqualSplitBtn', 'markAllPaidBtn', 'clearAllPaidBtn', 'saveDrawerBtn', 'saveCycleBtn', 'drawerCloseMonthBtn'];
+        ids.forEach((id) => {
+          const el = $(id);
+          if (!el) return;
+          el.disabled = locked;
+          el.classList.toggle('opacity-60', locked);
+          el.classList.toggle('cursor-not-allowed', locked);
+        });
+      }
+
+      function syncInputsToHouse() {
+        const h = currentHouse();
+        if (!h || isHouseClosedThisMonth(h)) return;
+        const rawCollectDay = $('collectDay')?.value;
+        h.houseLabel = String($('houseLabel')?.value ?? h.houseLabel);
+        h.collectDay = rawCollectDay === '' || rawCollectDay === undefined ? null : Math.min(31, Math.max(1, Number(rawCollectDay) || 1));
+        h.pkgDueDate = String($('pkgDueDate')?.value ?? '');
+        h.pkgPaid = Boolean($('pkgPaid')?.checked);
+        h.houseCost = Math.max(0, Number($('houseCost')?.value) || 0);
+        h.profitMode = $('profitMode')?.value === 'fixed' ? 'fixed' : 'auto';
+        h.fixedProfit = Number($('fixedProfit')?.value) || 0;
+        h.splitMode = ['equal', 'custom', 'IC 6'].includes(String($('splitMode')?.value)) ? String($('splitMode')?.value) : 'equal';
+        h.houseNote = String($('houseNote')?.value ?? '');
+      }
+
+      function calcEqualSplitForHouse(h) {
+        if (!h || !Array.isArray(h.members) || !h.members.length) return 0;
+        const baseCost = Math.max(0, Number(h.houseCost) || 0);
+        const fixed = h.profitMode === 'fixed' ? (Number(h.fixedProfit) || 0) : 0;
+        const per = Math.ceil((baseCost + fixed) / h.members.length);
+        h.members.forEach((m) => { m.amount = per; });
+        return per;
+      }
+
+      function renderCurrentStats(h) {
+        const s = calcHouseStats(h);
+        if ($('stTotal')) $('stTotal').textContent = `${s.total.toLocaleString()}฿`;
+        if ($('stPaid')) $('stPaid').textContent = `${s.paid.toLocaleString()}฿`;
+        if ($('stDue')) $('stDue').textContent = `${s.due.toLocaleString()}฿`;
+        if ($('stCount')) $('stCount').textContent = `${s.paidCount}/${s.count} · ขาด ${Math.max(0, s.count - s.paidCount)}`;
+        if ($('stCost')) $('stCost').textContent = `${s.cost.toLocaleString()}฿`;
+        if ($('stProfitEst')) $('stProfitEst').textContent = `${s.profitEst.toLocaleString()}฿`;
+      }
+
+      function renderMembers(h) {
+        const list = $('memberList');
+        if (!list) return;
+        const locked = isHouseClosedThisMonth(h);
+        if (!h.members.length) {
+          list.innerHTML = `<p class="text-xs text-slate-400">ยังไม่มีสมาชิกในบ้านนี้</p>`;
+          return;
+        }
+        list.innerHTML = h.members.map((m) => `
+          <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-slate-50/70 px-3 py-2">
+            <label class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
+              <input type="checkbox" data-member-chk="${m.id}" ${m.paid ? 'checked' : ''} ${locked ? 'disabled' : ''} class="h-4 w-4 rounded border-slate-300 text-emerald-600 shrink-0">
+              <span class="text-sm font-bold text-slate-800 truncate">${escapeHtml(m.name)}</span>
+            </label>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <input type="number" min="0" step="1" data-member-amount="${m.id}" value="${Number(m.amount || 0)}" ${locked ? 'disabled' : ''} class="w-24 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-bold text-slate-800 text-right tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500/25">
+              <span class="text-xs font-semibold text-slate-500">฿</span>
+              <button type="button" data-del-member="${m.id}" ${locked ? 'disabled' : ''} class="px-2 py-1 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50 disabled:opacity-40">ลบ</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderHistory(h) {
+        const list = $('historyList');
+        if (!list) return;
+        const items = h.history || [];
+        if (!items.length) {
+          list.innerHTML = `<p class="text-xs text-slate-400">ยังไม่มีประวัติปิดรอบ</p>`;
+          return;
+        }
+        list.innerHTML = items.map((item) => `
+          <div class="flex items-center justify-between text-xs rounded-xl bg-white border border-slate-200/80 px-3 py-2">
+            <span class="font-bold text-slate-700">${escapeHtml(item.date || item.monthKey || '-')}</span>
+            <span class="text-slate-600">จ่าย ${item.paidCount ?? 0}/${item.count ?? 0} · กำไร ${Number(item.profitEst || 0).toLocaleString()}฿</span>
+          </div>
+        `).join('');
+      }
+
+      function maybePromptCloseMonth(h, houseIdx) {
+        if (!h || isHouseClosedThisMonth(h)) return;
+        if (!isHouseAllGreen(h)) return;
+        const key = `${getActiveMonthKey()}_${houseIdx}`;
+        if (dismissedClosePrompts.has(key)) return;
+        openCloseMonthModal(houseIdx);
+      }
+
+      function renderLandingScreen() {
+        const currentKey = getCurrentMonthKey();
+        const badgeEl = $('landingMonthBadge');
+        if (badgeEl) badgeEl.textContent = formatMonthLabel(currentKey);
+
+        const recordedKeys = getRecordedMonthKeys();
+        const years = getAvailableYears(recordedKeys);
+        const yearSelect = $('landingYearSelect');
+
+        if (!selectedLandingYear || !years.includes(selectedLandingYear)) {
+          selectedLandingYear = (selectedLandingMonthKey && /^\d{4}-\d{2}$/.test(selectedLandingMonthKey))
+            ? selectedLandingMonthKey.slice(0, 4)
+            : currentKey.slice(0, 4);
+        }
+
+        if (yearSelect) {
+          yearSelect.innerHTML = years.map((y) => (
+            `<option value="${y}" ${y === selectedLandingYear ? 'selected' : ''}>${escapeHtml(formatYearLabel(y))}</option>`
+          )).join('');
+          yearSelect.value = selectedLandingYear;
+        }
+
+        if (!selectedLandingMonthKey || !selectedLandingMonthKey.startsWith(`${selectedLandingYear}-`)) {
+          selectedLandingMonthKey = selectedLandingYear === currentKey.slice(0, 4) ? currentKey : `${selectedLandingYear}-01`;
+        }
+
+        // Strict per-year cumulative summary (only months belonging to selectedLandingYear)
+        const yearMonthKeys = MONTH_META.map((m) => `${selectedLandingYear}-${m.num}`);
+        let yearPaid = 0;
+        let yearCost = 0;
+        let yearProfit = 0;
+        let activeMonthsInYear = 0;
+
+        yearMonthKeys.forEach((k) => {
+          const mAgg = computeMonthAggregate(k);
+          if (mAgg.hasAnyData) activeMonthsInYear += 1;
+          yearPaid += mAgg.totalPaid;
+          yearCost += mAgg.totalCost;
+          yearProfit += mAgg.totalProfit;
+        });
+
+        const yearlyStrip = $('landingYearlyStrip');
+        if (yearlyStrip) {
+          yearlyStrip.innerHTML = `
+            <div class="flex items-center gap-2 font-bold">
+              <span>📆</span>
+              <span>สรุปรายปี ${escapeHtml(formatYearLabel(selectedLandingYear))} (${activeMonthsInYear} เดือนที่มีข้อมูล)</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs font-extrabold tabular-nums">
+              <span class="text-sky-300">เก็บ ${yearPaid.toLocaleString()}฿</span>
+              <span class="text-amber-300">ทุน ${yearCost.toLocaleString()}฿</span>
+              <span class="text-emerald-300">กำไร ${yearProfit.toLocaleString()}฿</span>
+            </div>
+          `;
+        }
+
+        const iconsGrid = $('landingMonthIconsGrid');
+        if (iconsGrid) {
+          iconsGrid.innerHTML = MONTH_META.map((m) => {
+            const monthKey = `${selectedLandingYear}-${m.num}`;
+            const isCurrent = monthKey === currentKey;
+            const mAgg = computeMonthAggregate(monthKey);
+            const isSelected = landingMonthPanelOpen && selectedLandingMonthKey === monthKey;
+            const cardClass = isSelected
+              ? 'bg-blue-600 text-white border-blue-600 shadow-md -translate-y-0.5'
+              : (isCurrent
+                  ? 'bg-emerald-50/90 text-slate-900 border-emerald-300 hover:border-emerald-500'
+                  : 'bg-white/90 text-slate-800 border-slate-200 hover:border-blue-300');
+            const dotClass = isSelected
+              ? 'bg-white text-blue-700'
+              : (isCurrent
+                  ? 'bg-emerald-600 text-white'
+                  : (mAgg.hasAnyData ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-100 text-slate-400'));
+            const dotText = isCurrent ? 'ปัจจุบัน' : (mAgg.hasAnyData ? 'มีข้อมูล' : m.th);
+
+            return `
+              <button type="button" data-landing-month="${monthKey}" class="month-tile group rounded-2xl border px-2.5 py-3 text-center cursor-pointer flex flex-col items-center justify-center gap-1.5 ${cardClass}">
+                <span class="text-2xl leading-none transition-transform group-hover:scale-105">${m.icon}</span>
+                <span class="text-xs font-extrabold tracking-tight leading-none">${m.en}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full leading-tight ${dotClass}">${dotText}</span>
+              </button>
+            `;
+          }).join('');
+        }
+
+        const slidePanel = $('landingMonthSlidePanel');
+        if (!slidePanel) return;
+
+        if (!landingMonthPanelOpen) {
+          slidePanel.classList.add('hidden');
+          return;
+        }
+
+        const meta = MONTH_META.find((m) => `${selectedLandingYear}-${m.num}` === selectedLandingMonthKey) || MONTH_META[0];
+        const agg = computeMonthAggregate(selectedLandingMonthKey);
+        if ($('landingPanelIcon')) $('landingPanelIcon').textContent = meta.icon;
+        if ($('landingPanelTitle')) $('landingPanelTitle').textContent = `${meta.en} · ${formatMonthLabel(selectedLandingMonthKey)}`;
+
+        const summaryEl = $('landingMonthlySummary');
+        if (summaryEl) {
+          summaryEl.innerHTML = `
+            <div class="rounded-2xl bg-blue-50/90 border border-blue-200/70 p-3.5">
+              <div class="text-xs font-semibold text-slate-500">ยอดเก็บได้</div>
+              <div class="text-lg font-extrabold text-blue-900 mt-0.5 tabular-nums">${agg.totalPaid.toLocaleString()}฿</div>
+            </div>
+            <div class="rounded-2xl bg-amber-50/90 border border-amber-200/70 p-3.5">
+              <div class="text-xs font-semibold text-slate-500">ต้นทุนรวม</div>
+              <div class="text-lg font-extrabold text-amber-900 mt-0.5 tabular-nums">${agg.totalCost.toLocaleString()}฿</div>
+            </div>
+            <div class="rounded-2xl bg-emerald-50/90 border border-emerald-200/70 p-3.5">
+              <div class="text-xs font-semibold text-slate-500">กำไรรวม</div>
+              <div class="text-lg font-extrabold text-emerald-900 mt-0.5 tabular-nums">${agg.totalProfit.toLocaleString()}฿</div>
+            </div>
+            <div class="rounded-2xl bg-slate-100/90 border border-slate-200/80 p-3.5">
+              <div class="text-xs font-semibold text-slate-500">ปิดรอบแล้ว</div>
+              <div class="text-lg font-extrabold text-slate-900 mt-0.5 tabular-nums">${agg.closedCount}/${agg.totalHouses}</div>
+            </div>
+          `;
+        }
+
+        const openMonthBtn = $('openSelectedMonthWorkspaceBtn');
+        if (openMonthBtn) {
+          openMonthBtn.innerHTML = `<span>🗂️</span><span>จัดการข้อมูล ${escapeHtml(formatMonthLabel(selectedLandingMonthKey))}</span>`;
+        }
+
+        slidePanel.classList.remove('hidden');
+      }
+
+      function setScreen(mode) {
+        const isWorkspace = mode === 'workspace';
+        $('landingScreen')?.classList.toggle('hidden', isWorkspace);
+        $('workspaceScreen')?.classList.toggle('hidden', !isWorkspace);
+        if (!isWorkspace) renderLandingScreen();
+      }
+
+      function renderAll() {
+        const h = currentHouse();
+        const label = (h.houseLabel || '').trim() || `บ้าน ${appState.activeHouse + 1}`;
+        if ($('houseTitle')) $('houseTitle').textContent = label;
+        if ($('drawerTitle')) $('drawerTitle').textContent = `⚙️ ตั้งค่า ${label}`;
+
+        const activeKey = getActiveMonthKey();
+        const currentKey = getCurrentMonthKey();
+        const activeMonthBanner = $('activeMonthBanner');
+        if (activeMonthBanner) {
+          if (activeKey !== currentKey) {
+            activeMonthBanner.classList.remove('hidden');
+            const dirtyNote = hasUnsavedRetroEdits ? ' · ยังไม่ได้บันทึก' : '';
+            activeMonthBanner.innerHTML = `
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-300/95 text-slate-950 text-xs font-extrabold shadow-xs">
+                <span>🗓️</span>
+                <span>กำลังแก้ไขข้อมูลย้อนหลัง: ${escapeHtml(formatMonthLabel(activeKey))} (แยกจากเดือนปัจจุบัน${dirtyNote})</span>
+              </div>
+              <button id="saveRetroMonthBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow-xs transition cursor-pointer">
+                <span>💾</span><span>บันทึกข้อมูล</span>
+              </button>
+            `;
+          } else {
+            activeMonthBanner.classList.add('hidden');
+            activeMonthBanner.innerHTML = '';
+          }
+        }
+
+        if (document.activeElement !== $('houseLabel')) $('houseLabel').value = h.houseLabel;
+        if (document.activeElement !== $('houseNote')) $('houseNote').value = h.houseNote;
+        if (document.activeElement !== $('collectDay')) $('collectDay').value = h.collectDay ?? '';
+        if (document.activeElement !== $('pkgDueDate')) $('pkgDueDate').value = h.pkgDueDate;
+        $('pkgPaid').checked = h.pkgPaid;
+        if (document.activeElement !== $('houseCost')) $('houseCost').value = h.houseCost;
+        $('profitMode').value = h.profitMode;
+        if (document.activeElement !== $('fixedProfit')) $('fixedProfit').value = h.fixedProfit;
+        $('fixedProfitWrap').classList.toggle('hidden', h.profitMode !== 'fixed');
+        $('splitMode').value = h.splitMode || 'equal';
+
+        const hintEl = $('splitCalcHint');
+        if (hintEl) {
+          const per = h.members.length ? Math.ceil(((Number(h.houseCost) || 0) + (h.profitMode === 'fixed' ? (Number(h.fixedProfit) || 0) : 0)) / h.members.length) : 0;
+          hintEl.textContent = h.splitMode === 'equal' && h.members.length
+            ? `หารเท่าประมาณ ${per.toLocaleString()}฿/คน`
+            : 'เลือกโหมดหารตามต้องการ';
+        }
+
+        renderHouseTabs();
+        renderClosedScoreboard(h);
+        renderPkgDueBanner(h);
+        renderCollectCountdown(h);
+        renderQuickMembers(h);
+        const manualCloseWrap = $('manualCloseActionWrap');
+        if (manualCloseWrap) {
+          manualCloseWrap.classList.toggle('hidden', isHouseClosedThisMonth(h));
+        }
+        renderCurrentStats(h);
+        if (!document.activeElement || !document.activeElement.closest('#memberList')) {
+          renderMembers(h);
+        }
+        renderHistory(h);
+        renderLandingScreen();
+        applyDrawerLockState(h);
+      }
+
+      function openDrawer() {
+        syncCurrentHouseToArchive(getActiveMonthKey());
+        drawerSnapshot = {
+          activeHouse: appState.activeHouse,
+          activeMonthKey: getActiveMonthKey(),
+          hasUnsavedRetroEdits,
+          houses: JSON.parse(JSON.stringify(appState.houses))
+        };
+        $('drawerBackdrop').classList.remove('hidden');
+        $('settingsDrawer').classList.remove('translate-x-full');
+      }
+
+      function closeDrawer(discardDraft = false) {
+        if (discardDraft && drawerSnapshot) {
+          appState.activeHouse = drawerSnapshot.activeHouse;
+          appState.houses = drawerSnapshot.houses.map((rawHouse, i) => normalizeHouse(rawHouse, i));
+          activeMonthKey = drawerSnapshot.activeMonthKey;
+          hasUnsavedRetroEdits = drawerSnapshot.hasUnsavedRetroEdits;
+          drawerSnapshot = null;
+          renderAll();
+          showToast('ยกเลิกการแก้ไขที่ยังไม่ได้บันทึก');
+        } else {
+          drawerSnapshot = null;
+        }
+        $('settingsDrawer').classList.add('translate-x-full');
+        $('drawerBackdrop').classList.add('hidden');
+      }
+
+      function openOverview() {
+        const totals = appState.houses.reduce((acc, h) => {
+          const s = calcHouseStats(h);
+          acc.total += s.total;
+          acc.paid += s.paid;
+          acc.cost += s.cost;
+          acc.profit += s.profitEst;
+          return acc;
+        }, { total: 0, paid: 0, cost: 0, profit: 0 });
+
+        $('overviewTotals').innerHTML = `
+          <div class="rounded-2xl bg-blue-50 p-3"><div class="text-xs text-slate-500">ยอดรวมบ้าน</div><div class="text-lg font-extrabold text-blue-900">${totals.total.toLocaleString()}฿</div></div>
+          <div class="rounded-2xl bg-emerald-50 p-3"><div class="text-xs text-slate-500">เก็บได้แล้ว</div><div class="text-lg font-extrabold text-emerald-900">${totals.paid.toLocaleString()}฿</div></div>
+          <div class="rounded-2xl bg-amber-50 p-3"><div class="text-xs text-slate-500">ต้นทุนรวม</div><div class="text-lg font-extrabold text-amber-900">${totals.cost.toLocaleString()}฿</div></div>
+          <div class="rounded-2xl bg-indigo-50 p-3"><div class="text-xs text-slate-500">กำไรคาดการณ์รวม</div><div class="text-lg font-extrabold text-indigo-900">${totals.profit.toLocaleString()}฿</div></div>
+        `;
+
+        $('overviewGrid').innerHTML = appState.houses.map((h, i) => {
+          const s = calcHouseStats(h);
+          const label = h.houseLabel || `บ้าน ${i + 1}`;
+          const closed = isHouseClosedThisMonth(h);
+          return `
+            <button type="button" data-jump-house="${i}" class="text-left rounded-2xl border p-4 hover:border-blue-400 transition ${closed ? 'border-emerald-200 bg-emerald-50/50' : 'border-slate-200 bg-slate-50/60'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-extrabold text-slate-900">${escapeHtml(label)}</span>
+                <span class="text-xs font-bold ${closed ? 'text-emerald-800' : (h.pkgPaid ? 'text-emerald-700' : 'text-rose-600')}">${closed ? '🔒 ปิดรอบเดือนนี้แล้ว' : (h.pkgPaid ? '🟢 จ่ายแพ็กเกจแล้ว' : '🔴 ยังไม่จ่ายแพ็กเกจ')}</span>
+              </div>
+              <div class="text-xs text-slate-600 mt-1.5">จ่ายแล้ว ${s.paidCount}/${s.count} · ยอด ${s.paid.toLocaleString()}/${s.total.toLocaleString()}฿ · กำไร ${s.profitEst.toLocaleString()}฿</div>
+            </button>
+          `;
+        }).join('');
+
+        $('overviewModal').classList.remove('hidden');
+      }
+
+      function closeOverview() {
+        $('overviewModal').classList.add('hidden');
+      }
+
+      function renderManageHousesList() {
+        const list = $('manageHousesList');
+        if (!list) return;
+        const canDelete = appState.houses.length > 1;
+        list.innerHTML = appState.houses.map((h, i) => {
+          const s = calcHouseStats(h);
+          const label = (h.houseLabel || '').trim() || `บ้าน ${i + 1}`;
+          const closed = isHouseClosedThisMonth(h);
+          const isActive = i === appState.activeHouse;
+          return `
+            <div class="flex items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5 ${isActive ? 'border-blue-200 bg-blue-50/50' : 'border-slate-200/90 bg-slate-50/70'}">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span>🏡</span>
+                  <span class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(label)}</span>
+                  ${closed ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">🔒 ปิดแล้ว</span>' : ''}
+                </div>
+                <div class="text-[11px] text-slate-500 mt-0.5">👥 ${s.count} คน · 💹 กำไร ${s.profitEst.toLocaleString()}฿</div>
+              </div>
+              <button type="button" data-delete-house="${i}" ${canDelete ? '' : 'disabled'} class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+                canDelete
+                  ? 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer'
+                  : 'border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed'
+              }">🗑️ ลบ</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function openManageHousesModal() {
+        renderManageHousesList();
+        $('manageHousesModal').classList.remove('hidden');
+      }
+
+      function closeManageHousesModal() {
+        $('manageHousesModal').classList.add('hidden');
+      }
+
+      function recordCycleHistory(h, suffix = 'บันทึกประวัติรอบ') {
+        const s = calcHouseStats(h);
+        const monthKey = getActiveMonthKey();
+        const nowLabel = new Date().toLocaleDateString('th-TH');
+        h.history = [
+          {
+            monthKey,
+            date: `${nowLabel} (${formatMonthLabel(monthKey)} · ${suffix})`,
+            paidCount: s.paidCount,
+            count: s.count,
+            total: s.total,
+            paid: s.paid,
+            cost: s.cost,
+            profitEst: s.profitEst
+          },
+          ...(h.history || [])
+        ].slice(0, 20);
+      }
+
+      function bindEvents() {
+        $('closeSaveStatusBtn')?.addEventListener('click', hideSaveStatusPopup);
+        $('saveStatusModal')?.addEventListener('click', (e) => {
+          if (e.target === $('saveStatusModal') && !$('closeSaveStatusBtn')?.classList.contains('hidden')) {
+            hideSaveStatusPopup();
+          }
+        });
+        $('activeMonthBanner')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('#saveRetroMonthBtn');
+          if (!btn) return;
+          syncInputsToHouse();
+          commitRetroSave();
+        });
+
+        $('enterWorkspaceBtn')?.addEventListener('click', () => {
+          hasUnsavedRetroEdits = false;
+          switchActiveMonthContext(getCurrentMonthKey());
+          saveState();
+          setScreen('workspace');
+          renderAll();
+        });
+        $('openSelectedMonthWorkspaceBtn')?.addEventListener('click', () => {
+          const targetKey = selectedLandingMonthKey || getCurrentMonthKey();
+          hasUnsavedRetroEdits = false;
+          switchActiveMonthContext(targetKey);
+          saveState();
+          setScreen('workspace');
+          renderAll();
+          showToast(`เปิดจัดการข้อมูล ${formatMonthLabel(targetKey)}`);
+        });
+        $('backToLandingBtn')?.addEventListener('click', () => {
+          if (isRetroactiveMonth() && hasUnsavedRetroEdits) {
+            switchActiveMonthContext(getCurrentMonthKey());
+            hasUnsavedRetroEdits = false;
+            renderAll();
+            showToast('ออกจากเดือนย้อนหลังโดยไม่บันทึกการแก้ไข');
+          }
+          setScreen('landing');
+        });
+        $('landingMonthIconsGrid')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-landing-month]');
+          if (!btn) return;
+          const key = btn.dataset.landingMonth;
+          if (!key) return;
+          if (landingMonthPanelOpen && selectedLandingMonthKey === key) {
+            landingMonthPanelOpen = false;
+          } else {
+            selectedLandingMonthKey = key;
+            selectedLandingYear = key.slice(0, 4);
+            landingMonthPanelOpen = true;
+          }
+          renderLandingScreen();
+        });
+        $('landingYearSelect')?.addEventListener('change', (e) => {
+          const nextYear = String(e.target.value || getCurrentMonthKey().slice(0, 4));
+          selectedLandingYear = nextYear;
+          const currentKey = getCurrentMonthKey();
+          const currentMonthNum = selectedLandingMonthKey && /^\d{4}-\d{2}$/.test(selectedLandingMonthKey)
+            ? selectedLandingMonthKey.slice(5, 7)
+            : (nextYear === currentKey.slice(0, 4) ? currentKey.slice(5, 7) : '01');
+          selectedLandingMonthKey = `${nextYear}-${currentMonthNum}`;
+          renderLandingScreen();
+        });
+        $('closeLandingMonthPanelBtn')?.addEventListener('click', () => {
+          landingMonthPanelOpen = false;
+          renderLandingScreen();
+        });
+
+        $('openDrawerBtn').addEventListener('click', openDrawer);
+        $('closeDrawerBtn').addEventListener('click', () => closeDrawer(true));
+        $('drawerBackdrop').addEventListener('click', () => closeDrawer(true));
+
+        // Item 2: Clear distinction between บันทึกประวัติรอบ (keep editable) vs ปิดบ้านเดือนนี้ (lock) vs เริ่มรอบใหม่ (reset paid status)
+        $('saveCycleBtn').addEventListener('click', () => {
+          const h = currentHouse();
+          if (isHouseClosedThisMonth(h)) return;
+          syncInputsToHouse();
+          recordCycleHistory(h, 'บันทึกประวัติรอบ');
+          markRetroDirtyIfNeeded();
+          saveState();
+          renderAll();
+          showSaveStatusPopup({
+            ok: true,
+            title: 'บันทึกประวัติรอบแล้ว',
+            message: `เก็บประวัติของ ${h.houseLabel || 'บ้านนี้'} ใน ${formatMonthLabel(getActiveMonthKey())} เรียบร้อย (ยังแก้ไขต่อได้)`
+          });
+        });
+
+        $('newCycleBtn').addEventListener('click', () => {
+          const h = currentHouse();
+          if (!confirm(`เริ่มรอบใหม่สำหรับ ${h.houseLabel || 'บ้านนี้'} ใน ${formatMonthLabel(getActiveMonthKey())} ใช่ไหม? (จะล้างสถานะจ่ายและปลดล็อกรอบนี้)`)) return;
+          h.pkgPaid = false;
+          h.closedMonthKey = '';
+          h.closedAt = '';
+          h.pkgDueDate = h.pkgDueDate ? shiftDateByOneMonth(h.pkgDueDate) : '';
+          h.members = (h.members || []).map((m) => ({ ...m, paid: false }));
+          markRetroDirtyIfNeeded();
+          saveState();
+          renderAll();
+          showToast('เริ่มรอบใหม่เรียบร้อยแล้ว');
+        });
+
+        $('manualCloseMonthBtn').addEventListener('click', () => {
+          const h = currentHouse();
+          if (isHouseClosedThisMonth(h)) return;
+          openCloseMonthModal(appState.activeHouse);
+        });
+
+        $('drawerCloseMonthBtn').addEventListener('click', () => {
+          const h = currentHouse();
+          if (isHouseClosedThisMonth(h)) return;
+          openCloseMonthModal(appState.activeHouse);
+        });
+
+        $('cancelCloseMonthBtn').addEventListener('click', () => closeCloseMonthModal(true));
+        $('confirmCloseMonthBtn').addEventListener('click', () => {
+          const idx = pendingCloseHouseIdx !== null ? pendingCloseHouseIdx : appState.activeHouse;
+          const h = appState.houses[idx];
+          if (!h) return;
+          const monthKey = getActiveMonthKey();
+          const nowLabel = new Date().toLocaleDateString('th-TH');
+          recordCycleHistory(h, 'ปิดรอบ');
+          h.closedMonthKey = monthKey;
+          h.closedAt = nowLabel;
+          saveState();
+          closeCloseMonthModal(false);
+          closeDrawer();
+          renderAll();
+          showToast(`ปิดบ้านสำหรับ ${formatMonthLabel(monthKey)} และล็อกการแก้ไขแล้ว`);
+        });
+
+        $('pkgDueBanner').addEventListener('click', (e) => {
+          const btn = e.target.closest('#quickTogglePkgPaidBtn');
+          if (!btn) return;
+          const h = currentHouse();
+          if (isHouseClosedThisMonth(h)) return;
+          h.pkgPaid = !h.pkgPaid;
+          markRetroDirtyIfNeeded();
+          saveState();
+          renderAll();
+          showToast(h.pkgPaid ? 'บันทึกว่าจ่ายค่าแพ็กเกจแล้ว' : 'เปลี่ยนเป็นยังไม่จ่ายค่าแพ็กเกจ');
+          if (h.pkgPaid) maybePromptCloseMonth(h, appState.activeHouse);
+        });
+
+        $('openOverviewBtn').addEventListener('click', openOverview);
+        $('closeOverviewBtn').addEventListener('click', closeOverview);
+        $('overviewModal').addEventListener('click', (e) => {
+          if (e.target === $('overviewModal')) closeOverview();
+        });
+
+        $('openManageHousesBtn').addEventListener('click', openManageHousesModal);
+        $('doneManageHousesBtn').addEventListener('click', closeManageHousesModal);
+        $('manageHousesModal').addEventListener('click', (e) => {
+          if (e.target === $('manageHousesModal')) closeManageHousesModal();
+        });
+
+        $('addHouseBtn').addEventListener('click', () => {
+          const nextIdx = appState.houses.length;
+          appState.houses.push(createEmptyHouse(nextIdx));
+          appState.activeHouse = nextIdx;
+          saveState();
+          renderAll();
+          renderManageHousesList();
+          showToast(`เพิ่มบ้านใหม่แล้ว (รวม ${appState.houses.length} บ้าน)`);
+        });
+
+        $('manageHousesList').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-delete-house]');
+          if (!btn) return;
+          if (appState.houses.length <= 1) {
+            showToast('ต้องมีบ้านอย่างน้อย 1 หลัง');
+            return;
+          }
+          const idx = Number(btn.dataset.deleteHouse);
+          if (Number.isNaN(idx) || idx < 0 || idx >= appState.houses.length) return;
+          const removedLabel = (appState.houses[idx].houseLabel || '').trim() || `บ้าน ${idx + 1}`;
+          appState.houses.splice(idx, 1);
+          if (appState.activeHouse >= appState.houses.length) {
+            appState.activeHouse = appState.houses.length - 1;
+          } else if (appState.activeHouse > idx) {
+            appState.activeHouse -= 1;
+          }
+          saveState();
+          renderAll();
+          renderManageHousesList();
+          showToast(`ลบ ${removedLabel} แล้ว`);
+        });
+
+        $('houseTabs').addEventListener('click', (e) => {
+          const tab = e.target.closest('[data-house-idx]');
+          if (!tab) return;
+          appState.activeHouse = Number(tab.dataset.houseIdx) || 0;
+          saveState();
+          renderAll();
+        });
+
+        ['houseLabel', 'collectDay', 'pkgDueDate', 'pkgPaid', 'houseCost', 'profitMode', 'fixedProfit', 'splitMode', 'houseNote'].forEach((id) => {
+          const el = $(id);
+          if (!el) return;
+          el.addEventListener('input', () => {
+            if (isHouseClosedThisMonth(currentHouse())) return;
+            syncInputsToHouse();
+            markRetroDirtyIfNeeded();
+            saveState();
+            renderAll();
+          });
+          el.addEventListener('change', () => {
+            const h = currentHouse();
+            if (isHouseClosedThisMonth(h)) return;
+            syncInputsToHouse();
+            if (id === 'splitMode' && $('splitMode').value === 'equal') {
+              const per = calcEqualSplitForHouse(h);
+              if (per > 0) showToast(`คำนวณหารเท่า ${per.toLocaleString()}฿/คน แล้ว`);
+            }
+            markRetroDirtyIfNeeded();
+            saveState();
+            renderAll();
+            if (id === 'pkgPaid' && h.pkgPaid) maybePromptCloseMonth(h, appState.activeHouse);
+          });
+        });
+
+        $('calcEqualSplitBtn').addEventListener('click', () => {
+          const h = currentHouse();
+          if (!h.members.length) { showToast('ยังไม่มีสมาชิกให้หาร'); return; }
+          const per = calcEqualSplitForHouse(h);
+          markRetroDirtyIfNeeded();
+          saveState();
+          renderAll();
+          showToast(`หารเท่าคนละ ${per.toLocaleString()}฿ แล้ว`);
+        });
+
+        $('overviewGrid').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-jump-house]');
+          if (!btn) return;
+          appState.activeHouse = Number(btn.dataset.jumpHouse) || 0;
+          saveState();
+          closeOverview();
+          renderAll();
+        });
+
+        $('saveDrawerBtn').addEventListener('click', () => {
+          syncInputsToHouse();
+          const h = currentHouse();
+          h.houseLabel = (h.houseLabel || '').trim() || `บ้าน ${appState.activeHouse + 1}`;
+          h.houseNote = (h.houseNote || '').trim();
+          const res = saveState();
+          hasUnsavedRetroEdits = false;
+          drawerSnapshot = null;
+          renderAll();
+          if (res.ok) {
+            closeDrawer(false);
+            showSaveStatusPopup({ ok: true, title: 'บันทึกลงเครื่องแล้ว', message: res.message });
+            clearTimeout(savePopupTimer);
+            savePopupTimer = setTimeout(() => {
+              hideSaveStatusPopup();
+              if (isRetroactiveMonth()) {
+                switchActiveMonthContext(getCurrentMonthKey());
+                setScreen('landing');
+                renderAll();
+              }
+            }, 1100);
+          } else {
+            showSaveStatusPopup({ ok: false, title: 'บันทึกไม่สำเร็จ', message: res.message });
+          }
+        });
+
+        $('addMemberBtn').addEventListener('click', (e) => {
+          e.preventDefault();
+          const nameInput = $('memberName');
+          const amountInput = $('memberAmount');
+          const h = currentHouse();
+          if (!Array.isArray(h.members)) h.members = [];
+          const typedName = (nameInput && nameInput.value ? nameInput.value : '').trim();
+          const name = typedName || `สมาชิกคนที่ ${h.members.length + 1}`;
+          const amount = Number(amountInput && amountInput.value ? amountInput.value : 0) || 0;
+          h.members.push({
+            id: `m_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            name,
+            amount,
+            paid: false
+          });
+          if (nameInput) nameInput.value = '';
+          if (amountInput) amountInput.value = '';
+          markRetroDirtyIfNeeded();
+          saveState();
+          renderAll();
+          showToast(`เพิ่ม ${name} แล้ว`);
+        });
+
+        // Item 4: Inline member amount editing + paid checkbox
+        $('memberList').addEventListener('change', (e) => {
+          const h = currentHouse();
+          if (isHouseClosedThisMonth(h)) return;
+          const chk = e.target.closest('[data-member-chk]');
+          if (chk) {
+            toggleMemberById(chk.dataset.memberChk);
+            return;
+          }
+          const amtInput = e.target.closest('[data-member-amount]');
+          if (amtInput) {
+            const target = (h.members || []).find((m) => m.id === amtInput.dataset.memberAmount);
+            if (!target) return;
+            target.amount = Math.max(0, Number(amtInput.value) || 0);
+            markRetroDirtyIfNeeded();
+            saveState();
+            renderCurrentStats(h);
+            renderCollectCountdown(h);
+            renderQuickMembers(h);
+            renderHouseTabs();
+            renderLandingScreen();
+            showToast(`อัปเดตยอด ${target.name}: ${target.amount.toLocaleString()}฿`);
+          }
+        });
+
+        $('memberList').addEventListener('click', (e) => {
+          const del = e.target.closest('[data-del-member]');
+          if (del) {
+            const h = currentHouse();
+            if (isHouseClosedThisMonth(h)) return;
+            h.members = h.members.filter((m) => m.id !== del.dataset.delMember);
+            markRetroDirtyIfNeeded();
+            saveState();
+            renderAll();
+          }
+        });
+
+        $('markAllPaidBtn').addEventListener('click', () => {
+          const h = currentHouse();
+          if (isHouseClosedThisMonth(h)) return;
+          h.members.forEach((m) => { m.paid = true; });
+          markRetroDirtyIfNeeded();
+          saveState();
+          renderAll();
+          maybePromptCloseMonth(h, appState.activeHouse);
+        });
+
+        $('clearAllPaidBtn').addEventListener('click', () => {
+          const h = currentHouse();
+          if (isHouseClosedThisMonth(h)) return;
+          h.members.forEach((m) => { m.paid = false; });
+          markRetroDirtyIfNeeded();
+          saveState();
+          renderAll();
+        });
+
+        $('exportJsonBtn').addEventListener('click', () => {
+          syncCurrentHouseToArchive(getActiveMonthKey());
+          const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `icloud-8-houses-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('ดาวน์โหลดไฟล์สำรองแล้ว');
+        });
+
+        // Item 1: Wire up JSON import listener
+        $('importJsonInput')?.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || '{}'));
+              if (!Array.isArray(parsed.houses) || !parsed.houses.length) {
+                throw new Error('โครงสร้างไฟล์ JSON ไม่ถูกต้อง (ไม่พบรายการ houses)');
+              }
+              const importedHouses = parsed.houses.map((rawHouse, i) => normalizeHouse(rawHouse, i));
+              const activeHouse = Math.min(Math.max(0, importedHouses.length - 1), Math.max(0, Number(parsed.activeHouse) || 0));
+              appState = { activeHouse, houses: importedHouses };
+              activeMonthKey = getCurrentMonthKey();
+              hasUnsavedRetroEdits = false;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+              renderAll();
+              showSaveStatusPopup({
+                ok: true,
+                title: 'นำเข้า JSON สำเร็จ',
+                message: `โหลดข้อมูล ${importedHouses.length} บ้านเรียบร้อยแล้ว`
+              });
+            } catch (err) {
+              console.error('Import JSON error:', err);
+              showSaveStatusPopup({
+                ok: false,
+                title: 'นำเข้า JSON ไม่สำเร็จ',
+                message: err && err.message ? err.message : 'ไฟล์ JSON เสียหายหรือรูปแบบไม่ถูกต้อง'
+              });
+            } finally {
+              e.target.value = '';
+            }
+          };
+          reader.onerror = () => {
+            showSaveStatusPopup({
+              ok: false,
+              title: 'อ่านไฟล์ไม่สำเร็จ',
+              message: 'ไม่สามารถอ่านไฟล์ JSON ที่เลือกได้'
+            });
+            e.target.value = '';
+          };
+          reader.readAsText(file);
+        });
+
+        const toggleMemberById = (id) => {
+          const h = currentHouse();
+          if (isHouseClosedThisMonth(h)) {
+            showToast('บ้านนี้ปิดรอบเดือนนี้แล้ว (ดูได้อย่างเดียว)');
+            return;
+          }
+          const target = (h.members || []).find((m) => m.id === id);
+          if (!target) return;
+          target.paid = !target.paid;
+          markRetroDirtyIfNeeded();
+          saveState();
+          renderAll();
+          showToast(`${target.name}: ${target.paid ? 'จ่ายแล้ว' : 'ยังไม่จ่าย'}`);
+          if (target.paid) maybePromptCloseMonth(h, appState.activeHouse);
+        };
+
+        $('quickMembersBox')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-toggle-member]');
+          if (!btn || btn.disabled) return;
+          toggleMemberById(btn.dataset.toggleMember);
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        activeMonthKey = getCurrentMonthKey();
+        switchActiveMonthContext(activeMonthKey);
+        syncCurrentHouseToArchive(activeMonthKey);
+        bindEvents();
+        renderAll();
+        setScreen('landing');
+      });
+    })();
+  </script>
+</body>
+</html>
